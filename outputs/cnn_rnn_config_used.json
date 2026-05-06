@@ -1,0 +1,31 @@
+{
+  "models": [
+    "cnn",
+    "rnn"
+  ],
+  "fractions": [
+    0.1,
+    1.0
+  ],
+  "seeds": [
+    13,
+    21,
+    42,
+    87,
+    100
+  ],
+  "num_aug": 1,
+  "alpha": 0.1,
+  "output_dir": "outputs",
+  "max_len": 64,
+  "max_vocab_size": 30000,
+  "embedding_dim": 128,
+  "batch_size": 128,
+  "epochs": 5,
+  "patience": 2,
+  "lr": 0.001,
+  "device": "cuda",
+  "resume": true,
+  "device_resolved": "cuda",
+  "dataset": "GLUE/SST-2, validation split used as held-out test"
+}

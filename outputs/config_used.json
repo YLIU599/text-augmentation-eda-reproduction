@@ -1,0 +1,26 @@
+{
+  "dataset": "GLUE/SST-2, validation split used as held-out test",
+  "models": [
+    "distilbert"
+  ],
+  "fractions": [
+    0.1,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "seeds": [
+    13,
+    21,
+    42,
+    87,
+    100
+  ],
+  "num_aug": 1,
+  "alpha": 0.1,
+  "max_train_samples": null,
+  "distilbert_model": "distilbert-base-uncased",
+  "batch_size": 64,
+  "max_length": 128,
+  "device": "cuda"
+}
