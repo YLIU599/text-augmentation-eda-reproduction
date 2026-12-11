@@ -1,8 +1,8 @@
-# Reproducing EDA for Text Classification
+# Reproducing EDA (Easy Data Augmentation) for Text Classification
 
-This repository supports my IEOR 4579 project on **EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks** by Jason Wei and Kai Zou.
+A reproduction of **EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks** (Wei and Zou, EMNLP-IJCNLP 2019), plus an extension that asks whether the method still helps once a model uses pretrained representations. EDA here means the four text augmentations from the paper (synonym replacement, random insertion, random swap, random deletion), implemented in [`src/eda.py`](src/eda.py); it is not exploratory data analysis.
 
-## Project Question
+## Question
 
 Does simple text augmentation still help when the model already uses pretrained representations?
 
@@ -44,6 +44,13 @@ Extension result: DistilBERT outperforms TF-IDF at every training fraction. EDA 
 |---|---|
 | TF-IDF | Largest accuracy gain is +0.87 percentage points at 30% data |
 | DistilBERT | Accuracy gains are about +0.14 to +0.37 percentage points |
+
+## Figures
+
+![Accuracy by training fraction](outputs/plots/accuracy_curve.png)
+![EDA accuracy gain by training fraction](outputs/plots/eda_gain_accuracy.png)
+
+Macro F1: [curve](outputs/plots/macro_f1_curve.png), [EDA gain](outputs/plots/eda_gain_macro_f1.png).
 
 ## Setup
 
@@ -102,3 +109,7 @@ outputs/plots/eda_gain_macro_f1.png
 ## Takeaway
 
 EDA remains a useful low-cost augmentation method, especially for weaker models and lower-resource settings. However, its marginal benefit becomes small when using pretrained representations such as DistilBERT.
+
+## Reference
+
+Jason Wei and Kai Zou. *EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks.* EMNLP-IJCNLP 2019. The augmentation code in this repository is an independent implementation of the operations described in the paper; it uses WordNet (via NLTK) for synonyms.
